@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FSMP – Fojtova Strana Míru a Pohody</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  margin:0;
+  padding:0;
+  background-color: #f6f9f7;
+  color: #2E5E4E;
+}
+
+header {
+  background-color: #2E5E4E;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+  position: sticky;
+  top:0;
+  z-index: 1000;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5em;
+  margin-bottom:10px;
+}
+
+nav {
+  margin-top: 15px;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  margin: 0 15px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+nav a:hover {
+  background-color: #CBE4D1;
+  color:#2E5E4E;
+}
+
+section {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+section h2 {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 2em;
+  margin-bottom: 20px;
+}
+
+.img-container {
+  text-align:center;
+  margin-top:25px;
+}
+
+.img-container img {
+  width:70%;
+  max-width:700px;
+  border-radius:12px;
+  transition: transform 0.4s ease;
+}
+
+.img-container img:hover {
+  transform: scale(1.03);
+}
+
+button.scroll-btn {
+  background-color: #2E5E4E;
+  color:white;
+  border:none;
+  padding:10px 18px;
+  border-radius:6px;
+  margin:5px;
+  cursor:pointer;
+  font-weight:600;
+  transition:all 0.3s;
+}
+
+button.scroll-btn:hover {
+  background-color: #CBE4D1;
+  color:#2E5E4E;
+}
+
+footer {
+  background-color:#2E5E4E;
+  color:white;
+  text-align:center;
+  padding:25px 10px;
+  margin-top:50px;
+}
+.button {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  background-color: #2E5E4E;
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.button:hover {
+  background-color: #3f7b64;
+  transform: translateY(-2px);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Fojtova Strana Míru a Pohody</h1>
+  <nav>
+    <a href="#uvod">Úvod</a>
+    <a href="#program">Program</a>
+    <a href="#hodnoty">Hodnoty</a>
+    <a href="#fojta">Fojta</a>
+  </nav>
+</header>
+
+<section id="uvod" class="visible">
+  <h2>Úvodní řeč</h2>
+  <p style="font-size:18px;line-height:1.6;">
+    „Vítejte na stránkách Fojtovy Strany Míru a Pohody. Věříme, že opravdová síla vzniká z disciplíny, vzdělání a pohybu v přírodě.
+    Chceme společnost, kde lidé myslí, chodí po horách a nacházejí klid v každém kroku.
+    Připojte se k nám, vydejte se s námi do kopců i do života a pojďme společně budovat svět, kde je mír a pohoda samozřejmostí.“
+  </p>
+  <div style="text-align:center;margin-top:20px;">
+    <button class="scroll-btn" onclick="scrollToSection('program')">Zjistit program</button>
+    <button class="scroll-btn" onclick="scrollToSection('hodnoty')">Zjistit hodnoty</button>
+  </div>
+</section>
+
+<section id="program">
+  <h2>Program FSMP</h2>
+  <p>🏞️ <strong>Pohyb a příroda:</strong> Každý občan by měl jednou týdně vyjít na túru — pro zdraví těla i mysli. = nižší odvody na zdravotním pojištění. <br>
+     📚 <strong>Studium a rozvoj:</strong> Podpora vzdělávání a disciplíny. Knihy > TikTok. - Zákaz TikToku v ČR, povoleno pouze CLASH ROYALE!<br>
+     ⚖️ <strong>Odpovědná pravice:</strong> Malý stát, velká osobní svoboda a povinnost. ZASTAVIT STÁT!</p>
+<a href="program.html" class="button">Zjistit víc</a>
+  <div class="img-container">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80" alt="Hory a pohoda">
+  </div>
+</section>
+
+<section id="hodnoty">
+  <h2>Naše hodnoty</h2>
+  <p>🌿 Respekt k přírodě a zároveň i k sobě.<br>
+     🧠 Inteligence nad populismem.<br>
+     🤝 Spolupráce, ne konflikty.<br>
+     💪 Fyzická i duševní síla jako základ společnosti.</p>
+  <div class="img-container">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80" alt="Les a klid">
+  </div>
+</section>
+
+<section id="fojta">
+  <h2>Předseda Fojta</h2>
+  <p>Fojta představuje novou generaci pravicového myšlení.<br>
+Věří v osobní odpovědnost, vzdělání a sílu každodenního sebezlepšování.<br>
+Jeho cílem není revoluce, ale návrat k rovnováze — mezi rozumem, prací a klidem duše.<br>
+</p>
+  <div class="img-container">
+    <img src="fojta.jpg" alt="Fojta vibes">
+  </div>
+</section>
+
+<footer>
+  © 2025 Fojtova Strana Míru a Pohody (FSMP)
+</footer>
+
+<script>
+// Smooth scroll z tlačítek
+function scrollToSection(id){
+  const el = document.getElementById(id);
+  el.scrollIntoView({behavior:'smooth'});
+}
+
+// Fade-in sekce při scrollu
+const sections = document.querySelectorAll('section');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+},{threshold:0.2});
+
+sections.forEach(sec => observer.observe(sec));
+</script>
+
+</body>
+</html>

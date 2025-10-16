@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Program | Fojtova Strana Míru a Pohody (FSMP)</title>
+
+<!-- Fonts: Playfair Display for headings, Lato for text -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --fsmp-green: #2E5E4E;
+    --cream: #F4F1ED;
+    --muted: #6B7A73;
+  }
+  html { scroll-behavior: smooth; }
+  body{
+    margin:0;
+    font-family: 'Lato', sans-serif;
+    color: var(--fsmp-green);
+    background: linear-gradient(180deg, #f8faf9 0%, #eef3f1 100%);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* Header */
+  .topbar{
+    background: var(--fsmp-green);
+    color: white;
+    padding: 28px 20px;
+    text-align: center;
+    position: sticky;
+    top:0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .topbar h1{
+    margin:0;
+    font-family: 'Playfair Display', serif;
+    font-weight:700;
+    font-size: 28px;
+    letter-spacing: 0.2px;
+  }
+  .topbar p{
+    margin:6px 0 0 0;
+    font-size:14px;
+    opacity:0.95;
+  }
+
+  /* Navigation */
+  nav.nav{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:14px;
+    flex-wrap:wrap;
+  }
+  nav.nav a{
+    color: var(--fsmp-green);
+    background: var(--cream);
+    padding:8px 14px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:600;
+    box-shadow: 0 2px 8px rgba(46,94,78,0.08);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  nav.nav a:hover{ transform:translateY(-3px); box-shadow: 0 6px 18px rgba(46,94,78,0.12); }
+
+  /* Container & sections */
+  .container{ max-width:1100px; margin:36px auto; padding:0 18px; }
+  section.program-section{
+    background: white;
+    border-radius:14px;
+    padding:28px 26px;
+    margin-bottom:28px;
+    box-shadow: 0 8px 24px rgba(20,30,25,0.04);
+    opacity:0;
+    transform: translateY(28px);
+    transition: all .7s cubic-bezier(.2,.9,.2,1);
+  }
+  section.program-section.visible{
+    opacity:1;
+    transform: translateY(0);
+  }
+
+  section.program-section h2{
+    font-family: 'Playfair Display', serif;
+    color: var(--fsmp-green);
+    font-size:22px;
+    margin:0 0 10px 0;
+  }
+  section.program-section p.lead{
+    color: var(--muted);
+    font-size:15px;
+    line-height:1.6;
+    margin-bottom:14px;
+  }
+  ul.points{
+    list-style:none;
+    padding:0;
+    margin:0;
+  }
+  ul.points li{
+    margin:10px 0;
+    padding-left:48px;
+    position:relative;
+    color:#32493f;
+    line-height:1.5;
+  }
+  ul.points li::before{
+    content: '';
+    position:absolute;
+    left:12px;
+    top:8px;
+    width:20px;
+    height:20px;
+    background: var(--fsmp-green);
+    border-radius:5px;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.08);
+  }
+  /* small meta row */
+  .meta-row{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-bottom:6px;
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  /* CTA */
+  .cta-row{
+    text-align:center;
+    margin:18px 0 6px 0;
+  }
+  .btn{
+    display:inline-block;
+    background: var(--fsmp-green);
+    color:white;
+    padding:10px 18px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:700;
+    transition: transform .15s ease;
+  }
+  .btn:hover{ transform: translateY(-3px); }
+
+  /* footer */
+  footer{
+    text-align:center;
+    padding:26px 16px;
+    color:white;
+    background: linear-gradient(180deg,var(--fsmp-green), #264b3f);
+    margin-top:34px;
+  }
+  footer a{ color: #E8F6EE; text-decoration:underline; }
+
+  /* responsive */
+  @media (max-width:700px){
+    .topbar h1{ font-size:20px; }
+    ul.points li{ padding-left:44px; }
+  }
+</style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <h1>Program FSMP</h1>
+    <p>„Mír a pohoda nejsou útěk z reality, ale návrat k tomu, co dává smysl — pohyb, rozum a klid.“</p>
+
+    <nav class="nav" aria-label="Hlavní navigace programu">
+      <a href="#pohyb">Pohyb</a>
+      <a href="#studium">Studium</a>
+      <a href="#pravice">Odpovědná pravice</a>
+      <a href="#priroda">Příroda</a>
+      <a href="#bezpeci">Bezpečí</a>
+      <a href="#pohoda">Společenská pohoda</a>
+      <a href="#tech">Technologie</a>
+      <a href="#zahranici">Zahraničí</a>
+      <a href="index.html" style="background:#E8F6EE;color:var(--fsmp-green);">Hlavní stránka</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Pohyb -->
+    <section id="pohyb" class="program-section">
+      <div class="meta-row">🏞️ &nbsp; <strong>Pohyb a příroda</strong></div>
+      <h2>Pohyb jako veřejné dobro</h2>
+      <p class="lead">„Zdravý občan — zdravý stát.“ Pohyb není luxus, je prevence. Program kombinuje podporu infrastruktury, incentiv a komunitních programů.</p>
+
+      <ul class="points">
+        <li><strong>Národní program turistiky:</strong> podpora značených tras, turistických chat a místních stezek.</li>
+        <li><strong>Snížené zdravotní odvody:</strong> občané, kteří pravidelně absolvují ověřené programy (registrované sportovní aktivity nebo turistické výšlapy) budou mít redukované odvody na zdravotní pojištění.</li>
+        <li><strong>Den výšlapu:</strong> každý rok programem podporovaný celostátní výšlap — den zdraví a komunity.</li>
+        <li><strong>Městské tiché zóny:</strong> finanční podpora pro vznik parků, zelených koridorů a „tichých“ center ve městech.</li>
+      </ul>
+
+      <div class="cta-row">
+        <a class="btn" href="#studium">Další: Studium</a>
+      </div>
+    </section>
+
+    <!-- Studium -->
+    <section id="studium" class="program-section">
+      <div class="meta-row">📚 &nbsp; <strong>Studium a osobní rozvoj</strong></div>
+      <h2>Vzdělání, disciplína a kritické myšlení</h2>
+      <p class="lead">Vzdělaný národ je nezávislý národ. Školství má klást důraz na logiku, dějepis, jazyk a praktické dovednosti.</p>
+
+      <ul class="points">
+        <li><strong>Reforma osnov:</strong> vrátíme hloubku výuky dějepisu, občanské nauky a logiky; podpora mezinárodních jazyků a čtení.</li>
+        <li><strong>Fojtova stipendia:</strong> stipendia pro studenty, kteří spojují akademický výkon se sportovní angažovaností.</li>
+        <li><strong>Regulace sociálních sítí:</strong> návrh zákona o omezení lákavých krátkých videoappů ve školách (uživatelská bezpečnost dětí). (Pozn.: konkrétní právní kroky se navrhnou v dalších bodech.)</li>
+        <li><strong>Knihovny a tiché studovny:</strong> investice do veřejných knihoven, mobilních knihoven a komunitních učebních center.</li>
+        <li><strong>Praktické dovednosti:</strong> kurzy první pomoci, orientace v terénu, základy financí a podnikání v rámci osnov.</li>
+      </ul>
+
+      <div class="cta-row">
+        <a class="btn" href="#pravice">Další: Odpovědná pravice</a>
+      </div>
+    </section>
+
+    <!-- Odpovedna pravice -->
+    <section id="pravice" class="program-section">
+      <div class="meta-row">⚖️ &nbsp; <strong>Odpovědná pravice</strong></div>
+      <h2>Malý stát. Velká odpovědnost.</h2>
+      <p class="lead">Podpora soukromé iniciativy, zjednodušení státní správy a posílení odpovědnosti jednotlivce i rodiny.</p>
+
+      <ul class="points">
+        <li><strong>Zjednodušení daní:</strong> méně výjimek, jednodušší přiznání a jasná motivace k práci a podnikání.</li>
+        <li><strong>Omezení byrokracie:</strong> registrace a většina služeb dostupné digitálně — méně papírů, více výsledků.</li>
+        <li><strong>Úředníci v terénu:</strong> program „1× ročně do hor“ pro vrcholné úředníky — podpora empatie a reálného kontaktu s občany.</li>
+        <li><strong>Zastavit stát:</strong> zhodnotit a ukončit programy, které stát zbytečně rozšiřují bez efektu pro občana.</li>
+      </ul>
+
+      <div class="cta-row">
+        <a class="btn" href="#priroda">Další: Příroda</a>
+      </div>
+    </section>
+
+    <!-- Priroda -->
+    <section id="priroda" class="program-section">
+      <div class="meta-row">🌿 &nbsp; <strong>Příroda a klid</strong></div>
+      <h2>Ochrana krajiny a právo na ticho</h2>
+      <p class="lead">Chráníme přírodní bohatství a přístup k němu pro každého. Příroda je společné dědictví — a základ pohody.</p>
+
+      <ul class="points">
+        <li><strong>Lesy a voda:</strong> dlouhodobé programy obnovy lesů a kvality vody.</li>
+        <li><strong>Malí zemědělci:</strong> garance podpory a přístupu k trhům pro lokální produkci.</li>
+        <li><strong>Zóny ticha:</strong> rozšíření chráněných tichých zón v národních parcích a blízkosti obyvatel.</li>
+        <li><strong>Právo na přírodu:</strong> určení dostupnosti přírodních koutů do 5 km od většiny obydlí ve městech a obcích.</li>
+      </ul>
+
+      <div class="cta-row">
+        <a class="btn" href="#bezpeci">Další: Bezpečí</a>
+      </div>
+    </section>
+
+    <!-- Bezpeci -->
+    <section id="bezpeci" class="program-section">
+      <div class="meta-row">🛡️ &nbsp; <strong>Bezpečí a obrana</strong></div>
+      <h2>Praktická připravenost pro klid v zemi</h2>
+      <p class="lead">Mír se udržuje i připraveností. Velký důraz na civilní obranu, dovednosti a solidaritu komunity.</p>
+
+      <ul class="points">
+        <li><strong>Branná výchova:</strong> základní kurzy první pomoci, orientace a týmové spolupráce ve školách.</li>
+        <li><strong>Komunitní zálohy:</strong> podpora dobrovolnických jednotek, hasičských sborů a lokálních zásahových týmů.</li>
+        <li><strong>Mezinárodní spolupráce:</strong> udržujeme spolehlivé vztahy v rámci obranných paktů, zároveň posilujeme domácí schopnosti.</li>
+      </ul>
+
+      <div class="cta-row">
+        <a class="btn" href="#pohoda">Další: Pohoda</a>
+      </div>
+    </section>
+
+    <!-- Pohoda -->
+    <section id="pohoda" class="program-section">
+      <div class="meta-row">☀️ &nbsp; <strong>Společenská pohoda</strong></div>
+      <h2>Komunity, klid a odpovědnost</h2>
+      <p class="lead">Pohoda není pasivita. Je to výsledek odpovědnosti, pevné rodiny a aktivních komunit.</p>
+
+      <ul class="points">
+        <li><strong>Podpora spolků:</strong> finanční a právní podpora pro místní kluby, dobrovolné hasiče a spolky.</li>
+        <li><strong>Neděle pro rodinu:</strong> pilotní projekt „Neděle bez politiky a nákupů“ v komunitách, které o to projeví zájem.</li>
+        <li><strong>Mental health:</strong> programy prevence a dostupné pomoci pro duševní zdraví ve školách a zaměstnáních.</li>
+      </ul>
+
+      <div class="cta-row">
+        <a class="btn" href="#tech">Další: Technologie</a>
+      </div>
+    </section>
+
+    <!-- Technology -->
+    <section id="tech" class="program-section">
+      <div class="meta-row">💻 &nbsp; <strong>Technologie a budoucnost</strong></div>
+      <h2>Pokrok, který slouží lidem</h2>
+      <p class="lead">Technologie ano — když nás nezastřelí notifikacemi. Podporujeme etické zavádění inovací.</p>
+
+      <ul class="points">
+        <li><strong>Etické AI:</strong> standardy a dohled nad nasazením umělé inteligence ve veřejné sféře.</li>
+        <li><strong>Digitální detox:</strong> pilotní programy v školách a úřadech pro lepší soustředění a duševní zdraví.</li>
+        <li><strong>Podpora inovací:</strong> granty a mentoring pro místní startupy, které řeší reálné potřeby komunity.</li>
+      </ul>
+
+      <div class="cta-row">
+        <a class="btn" href="#zahranici">Další: Zahraničí</a>
+      </div>
+    </section>
+
+    <!-- Zahranici -->
+    <section id="zahranici" class="program-section">
+      <div class="meta-row">🌍 &nbsp; <strong>Zahraniční politika</strong></div>
+      <h2>Důstojná diplomacie a praktická spolupráce</h2>
+      <p class="lead">Česko s klidem a odpovědností. Navazujeme silné vědecké, kulturní a bezpečnostní vztahy.</p>
+
+      <ul class="points">
+        <li><strong>Horská diplomacie:</strong> iniciativy mezinárodních setkání v přírodě — méně pózy, více dialogu.</li>
+        <li><strong>Vzdělávací výměny:</strong> programy pro studenty a mladé odborníky na mezinárodní spolupráci.</li>
+        <li><strong>Obchod a autonomie:</strong> diverzifikace dodavatelů a podpora strategické soběstačnosti.</li>
+      </ul>
+
+      <div class="cta-row" style="margin-bottom:6px;">
+        <a class="btn" href="index.html">Zpět na hlavní stránku</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 Fojtova Strana Míru a Pohody (FSMP) — <a href="index.html">hlavní stránka</a>
+  </footer>
+
+<script>
+  // Fade-in sections při scrollu
+  const secs = document.querySelectorAll('.program-section');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, {threshold: 0.18});
+  secs.forEach(s => io.observe(s));
+</script>
+
+</body>
+</html>
